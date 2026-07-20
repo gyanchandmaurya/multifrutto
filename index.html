@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multifrutto Pvt Ltd | Fresh from Farms</title>
+    <style>
+        /* Reset & Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f9fdf9; overflow-x: hidden; scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Header */
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; animation: slideDown 0.8s ease-out; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; max-width: 1200px; margin: auto; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #2E7D32; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #FF9800; transition: width 0.3s ease; }
+        .nav-links a:hover { color: #FF9800; }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1200&q=80') center/cover; color: white; text-align: center; padding: 120px 20px; animation: fadeIn 1.2s ease-in-out; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; animation: slideUp 1s ease-out; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 25px auto; animation: slideUp 1.2s ease-out; }
+        .btn { display: inline-block; background-color: #FF9800; color: white; padding: 12px 30px; border-radius: 30px; font-weight: bold; transition: all 0.3s ease; animation: slideUp 1.4s ease-out; box-shadow: 0 4px 15px rgba(255,152,0,0.4); }
+        .btn:hover { background-color: #F57C00; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255,152,0,0.6); }
+
+        /* Sections & Scroll Animation Classes */
+        .section { padding: 80px 5%; max-width: 1200px; margin: auto; text-align: center; }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .section-title { font-size: 2.2rem; color: #2E7D32; margin-bottom: 40px; position: relative; }
+        .section-title::after { content: ''; width: 50px; height: 3px; background-color: #FF9800; display: block; margin: 15px auto 0 auto; transition: width 0.5s ease; }
+        .section:hover .section-title::after { width: 100px; }
+
+        .about-text { font-size: 1.1rem; max-width: 800px; margin: auto; color: #555; }
+
+        /* Products Grid */
+        .products-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+        .product-card { background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); width: 320px; overflow: hidden; transition: all 0.4s ease; cursor: pointer; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .product-img { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; color: #999; transition: transform 0.5s ease; }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .product-img-wrapper { overflow: hidden; width: 100%; height: 220px; }
+        .product-info { padding: 25px; background: white; position: relative; z-index: 1; }
+        .product-info h3 { color: #333; margin-bottom: 10px; font-size: 1.4rem; transition: color 0.3s; }
+        .product-card:hover .product-info h3 { color: #2E7D32; }
+        .product-info p { color: #777; font-size: 0.95rem; }
+
+        /* Contact */
+        .contact-section { background-color: #e8f5e9; border-radius: 20px; padding: 60px 20px; margin-bottom: 40px;}
+        .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 40px; }
+        .contact-item { background: white; padding: 30px 20px; border-radius: 12px; min-width: 260px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease; border-bottom: 4px solid transparent; }
+        .contact-item:hover { transform: translateY(-5px); border-bottom: 4px solid #FF9800; }
+        .contact-item h4 { color: #2E7D32; margin-bottom: 12px; font-size: 1.3rem; }
+        .contact-item p { color: #555; font-size: 1.1rem; font-weight: bold; }
+
+        /* Footer */
+        footer { background-color: #1b5e20; color: white; text-align: center; padding: 25px; }
+
+        /* Keyframes for Load Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; }
+            .nav-links { margin-top: 15px; flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 2.5rem; }
+            .products-grid { gap: 20px; }
+        }
+
+        #company_logo {
+            height: 50px;
+            width: 250px;
+            position:relative;
+            top: 2px;
+            left: 2px;
+            border-radius: 10%;
+            display: inline-block; /* centers inside text-align */
+            background-image: url("https://i.postimg.cc/kGtMwMJ4/IMG-20260720-WA0016.jpg");
+            background-size: cover;
+            background-position: center;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <!-- <div class="logo"></div> -->
+            <a href="#" target="_blank"><div id="company_logo"></div></a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Direct from Farms to You</h1>
+        <p>Premium Quality Fresh Fruits Manufacturers & Suppliers. We deliver nature's best, specifically grown and carefully harvested.</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section reveal">
+        <h2 class="section-title">About Multifrutto</h2>
+        <p class="about-text">
+            Welcome to Multifruto Private Limited is a trusted name in the fresh fruit industry, dedicated to delivering premium-quality fruits directly from farms to customers across India. Our journey began in 2011 with a simple vision—to provide fresh, healthy, and naturally grown fruits while maintaining the highest standards of quality and customer satisfaction. We started as a local fruit supplier, serving nearby markets with fresh produce. As our commitment to quality earned the trust of customers and business partners, we gradually expanded our operations from local distribution to interstate supply. With continuous growth, increasing demand, and a strong focus on excellence, we proudly transformed into Multifruto Private Limited, marking a significant milestone in our journey.
+            Today, we specialize in supplying premium Pineapple, Grapes, and Rambutan to wholesalers, retailers, distributors, supermarkets, and businesses across different states of India. Our mission is to ensure that every customer receives fruits that are fresh, nutritious, and carefully handled from harvest to delivery. One of our greatest strengths is our own fruit farms in Kerala, where we cultivate high-quality Pineapple and Rambutan. By sourcing directly from our farms, we maintain complete control over cultivation, harvesting, quality inspection, packaging, and transportation. This farm-to-customer approach allows us to deliver naturally fresh fruits with superior taste, freshness, and consistency.
+            At Multifruto Private Limited, quality is never compromised. Every fruit is carefully selected, hygienically packed, and transported using efficient logistics to preserve its freshness throughout the supply chain. We believe that fresh fruits should reach customers exactly as nature intended—healthy, delicious, and full of natural goodness. Our success is built on trust, transparency, timely delivery, and long-term business relationships. Whether you are a wholesaler, retailer, supermarket chain, or bulk buyer, we are committed to providing reliable supply, competitive pricing, and exceptional customer service. As we continue to grow, our vision is to become one of India's most trusted fresh fruit suppliers by connecting farms directly with markets, promoting sustainable farming practices, and delivering premium-quality fruits to every corner of the country.
+            Multifruto Private Limited – Fresh from Our Farms to Your Business.
+        </p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section reveal">
+        <h2 class="section-title">Our Premium Fruits</h2>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card reveal" style="transition-delay: 0.1s;">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=400&q=80') center/cover;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Fresh Pineapple</h3>
+                    <p>Juicy and sweet pineapples brought directly from our farms, perfect for both your health and taste.</p>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card reveal" style="transition-delay: 0.3s;">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIos-svmd_KwiPNiGsmXygzxFg0p7NBtL2BQKwPSt5Eg&s=10') center/cover;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Fresh Rambutan</h3>
+                    <p>Exotic and delicious rambutan, delivered straight to you with ultimate freshness and premium quality.</p>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card reveal" style="transition-delay: 0.3s;">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background: url('https://extension.psu.edu/media/catalog/product/5/9/598fa4dc3131dff06c11acffafcc0e6a.jpeg') center/cover;"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Fresh Grapes</h3>
+                    <p>Juicy, nutrient-dense berries packed with antioxidants like resveratrol. Fruits offer a naturally sweet flavor.</p>
+                </div>
+            </div>
+            <!-- Product Seasonal Fruits -->
+                <div class="product-info">
+                    <h3>Seasonal Fruits</h3>
+                    <p>A wide range of the finest fresh fruits carefully selected according to the season.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <div style="padding: 0 5%; max-width: 1200px; margin: auto;">
+        <section id="contact" class="contact-section reveal">
+            <h2 class="section-title" style="text-align: center;">Contact Us</h2>
+            <p style="text-align: center; color: #555;">Get in touch with us for your wholesale or retail inquiries.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item reveal" style="transition-delay: 0.1s;">
+                    <h4>Call Us</h4>
+                    <p><a href="tel:+918848400811" target="_blank">+91 88484 00811</a></p>
+                </div>
+                <div class="contact-item reveal" style="transition-delay: 0.3s;">
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:backoffice@811agro.com" target="_blank">backoffice@811agro.com</a></p>
+                </div>
+                <div class="contact-item reveal" style="transition-delay: 0.5s;">
+                    <h4>Our Location</h4>
+                    <p>Kerala</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
